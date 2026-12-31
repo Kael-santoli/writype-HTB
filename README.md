@@ -1,23 +1,27 @@
-# Hack The Box Writeups & Security Projects
+# writype-HTB — Writeups & DFIR Analysis
 
-Repositorio técnico de documentación, metodologías y scripts de **Kael-santoli** enfocado en laboratorios de Hack The Box (Máquinas y Sherlocks DFIR) y futuros proyectos de ciberseguridad.
+Repositorio técnico de **Kael-santoli (lymax1337)** con documentación reproducible de máquinas y Sherlocks de **Hack The Box**, scripts propios en Python y medidas de mitigación.
 
-> **Aviso de cumplimiento HTB:** Este repositorio contiene únicamente documentación y scripts propios de laboratorios **retirados / Starting Point / Sherlocks permitidos**, sin incluir flags, hashes de acceso ni archivos VPN.
+> **Nota ética:** Se documentan únicamente máquinas de **Starting Point / retiradas** y **Sherlocks** con foco educativo y metodológico. No se publican flags, archivos `.ovpn` ni binarios maliciosos.
 
-## Índice de Máquinas
+---
 
-| Nombre | Categoría | Sistema | Estado | Documentación |
+## Máquinas (Red Team)
+
+| Máquina | Categoría | OS | Vectores Clave | Writeup |
 | :--- | :--- | :--- | :--- | :--- |
-| Archetype | Starting Point | Windows | Resuelta | [archetype](machines/starting-point/archetype/README.md) |
+| **Archetype** | Starting Point | Windows | SMB, `prod.dtsConfig`, MSSQL `xp_cmdshell`, Impacket `psexec` | [Ver writeup](machines/starting-point/archetype/README.md) |
 
-## Índice de Sherlocks (Blue Team / DFIR)
+## Sherlocks (Blue Team / DFIR)
 
-| Nombre | Enfoque | Herramientas | Estado | Documentación |
+| Sherlock | Disciplina | Artefactos | Herramientas / Scripts | Writeup |
 | :--- | :--- | :--- | :--- | :--- |
-| Brutus | Análisis de logs (`auth.log`, `wtmp`) | Python (`utmp.py`) | Resuelto | [brutus](sherlocks/brutus/README.md) |
-| CincoDeTiburon | Análisis de red / XOR (`pcapng`) | Python (`xor.py`, `parse_procs.py`) | Resuelto | [cincodetiburon](sherlocks/cincodetiburon/README.md) |
+| **Brutus** | Linux Log Forensics | `auth.log`, `wtmp` | `grep`, [`utmp.py`](sherlocks/brutus/scripts/utmp.py) | [Ver writeup](sherlocks/brutus/README.md) |
+| **CincoDeTiburon** | Network & Malware DFIR | `.pcapng`, `stash.bin`, `stream37` | Wireshark, `tshark`, [`xor.py`](sherlocks/cincodetiburon/scripts/xor.py), [`parse_procs.py`](sherlocks/cincodetiburon/scripts/parse_procs.py) | [Ver writeup](sherlocks/cincodetiburon/README.md) |
 
-## Flujo rápido para documentar un nuevo laboratorio
+---
+
+## Crear un nuevo laboratorio
 
 ```bash
 ./new_lab.sh machine <nombre>
