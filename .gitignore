@@ -1,0 +1,31 @@
+# VPN / Hack The Box credentials & flags (NUNCA subir)
+*.ovpn
+*.ovpn.bak
+*Zone.Identifier
+flag.txt
+user.txt
+root.txt
+*.hash
+*password*
+*.key
+*.pem
+.env
+
+# Capturas pesadas, binarios y archivos comprimidos
+*.pcap
+*.pcapng
+*.zip
+*.7z
+*.tar.gz
+*.exe
+*.bin
+*.raw
+*.dmp
+
+# Herramientas clonadas dentro de carpetas de trabajo
+impacket/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
